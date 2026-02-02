@@ -1,10 +1,9 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { Injectable } from '@nestjs/common';
+import type { Auth0User } from './interfaces/auth0-user.interface';
 
 @Injectable()
 export class AuthService {
-  getUserInfo(user: any) {
+  getUserInfo(user: Auth0User) {
     return {
       email: user.profile.emails?.[0]?.value || user.profile.displayName,
       name: user.profile.displayName,

@@ -5,6 +5,7 @@ import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy, type StrategyOption } from 'passport-auth0';
 import { ConfigService } from '@nestjs/config';
+import { Profile } from 'passport';
 
 @Injectable()
 export class Auth0Strategy extends PassportStrategy(Strategy, 'auth0') {
@@ -21,7 +22,7 @@ export class Auth0Strategy extends PassportStrategy(Strategy, 'auth0') {
     accessToken: string,
     refreshToken: string,
     extraParams: any,
-    profile: any,
+    profile: Profile,
   ): Promise<any> {
     return {
       accessToken,

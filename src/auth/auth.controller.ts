@@ -10,6 +10,7 @@ import { AuthGuard } from '@nestjs/passport';
 import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { ConfigService } from '@nestjs/config';
+import type { Auth0User } from './interfaces/auth0-user.interface';
 
 @Controller('auth')
 export class AuthController {
@@ -40,7 +41,7 @@ export class AuthController {
     }
     return {
       authenticated: true,
-      user: this.authService.getUserInfo(req.user),
+      user: this.authService.getUserInfo(req.user as Auth0User),
     };
   }
 
