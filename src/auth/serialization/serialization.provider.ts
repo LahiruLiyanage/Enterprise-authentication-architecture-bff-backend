@@ -1,19 +1,19 @@
 import { Injectable } from '@nestjs/common';
-import passport from 'passport';
+import { PassportSerializer } from '@nestjs/passport';
 
 @Injectable()
-export class SessionSerializer {
+export class SessionSerializer extends PassportSerializer {
   constructor() {
-    this.initializeSerializer();
+    super();
   }
 
-  private initializeSerializer() {
-    passport.serializeUser((user: Express.User, done) => {
-      done(null, user);
-    });
+  serializeUser(user: any, done: (err: Error | null, user: any) => void): void {
+    console.log('SERIALIZE USER - Storing user in session');
+    done(null, user);
+  }
 
-    passport.deserializeUser((user: Express.User, done) => {
-      done(null, user);
-    });
+  deserializeUser(payload: any, done: (err: Error | null, user: any) => void): void {
+    console.log('DESERIALIZE USER - Retrieving user from session');
+    done(null, payload);
   }
 }
