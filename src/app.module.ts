@@ -3,7 +3,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
-import { UserController } from './user/user.controller';
+import { UserController } from './users/users.controller';
 
 @Module({
   imports: [

@@ -8,12 +8,10 @@ export class SessionSerializer extends PassportSerializer {
   }
 
   serializeUser(user: any, done: (err: Error | null, user: any) => void): void {
-    console.log('SERIALIZE USER - Storing user in session');
     done(null, user);
   }
 
   deserializeUser(payload: any, done: (err: Error | null, user: any) => void): void {
-    console.log('DESERIALIZE USER - Retrieving user from session');
     done(null, payload);
   }
 }
