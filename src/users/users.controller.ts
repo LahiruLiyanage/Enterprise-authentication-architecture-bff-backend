@@ -5,7 +5,7 @@ import { OptionalAuthGuard } from 'src/auth/guards/optional-auth.guard';
 import type { Auth0User } from 'src/auth/interfaces/auth0-user.interface';
 
 @Controller('users')
-export class UserController {
+export class UsersController {
   // Public endpoint - anyone can access
   @Get('public')
   getPublicData() {
