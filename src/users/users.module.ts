@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { User, UserSchema } from './schemas/user.schema';
 import { UsersController } from './users.controller';
@@ -9,7 +9,7 @@ import { AuthModule } from 'src/auth';
   imports: [
     // Register the User model with Mongoose
     MongooseModule.forFeature([{ name: User.name, schema: UserSchema }]),
-    AuthModule,
+    forwardRef(() => AuthModule), // Forward reference to break circular dependency
   ],
   controllers: [UsersController],
   providers: [UsersService],

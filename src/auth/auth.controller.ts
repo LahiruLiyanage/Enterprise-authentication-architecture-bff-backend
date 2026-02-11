@@ -6,6 +6,8 @@ import {
   UseGuards,
   HttpStatus,
   Logger,
+  Inject,
+  forwardRef,
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import type { Request, Response } from 'express';
@@ -21,6 +23,7 @@ export class AuthController {
   constructor(
     private authService: AuthService,
     private configService: ConfigService,
+    @Inject(forwardRef(() => UsersService)) // Forward reference injection
     private usersService: UsersService,
   ) {}
 
