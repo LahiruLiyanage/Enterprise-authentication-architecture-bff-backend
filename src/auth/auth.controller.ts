@@ -42,17 +42,28 @@ export class AuthController {
 
     try {
       // Look up user in MongoDB by Auth0 ID
-      const dbUser = await this.usersService.findByAuth0Id(
-        auth0User.profile.id,
-      );
+      let dbUser = await this.usersService.findByAuth0Id(auth0User.profile.id);
 
       if (!dbUser) {
-        this.logger.warn(
-          `User ${auth0User.profile.id} not found in database. Admin must create user first.`,
+        // AUTO-CREATE: First login - create user in MongoDB from Auth0 profile
+        this.logger.log(
+          `First login for ${auth0User.profile.id}. Auto-creating user in MongoDB.`,
         );
-        return res.redirect(`${frontendUrl}/unauthorized`);
-      }
+        const email = auth0User.profile.emails?.[0]?.value || '';
+        const firstName =
+          auth0User.profile.name?.givenName ||
+          auth0User.profile.displayName ||
+          'User';
+        const lastName = auth0User.profile.name?.familyName || '';
 
+        dbUser = await this.usersService.create(auth0User.profile.id, {
+          email,
+          password: 'not-stored', // Won't be saved in MongoDB anyway
+          firstName,
+          lastName,
+          role: 'user', // Default role for self-registered users
+        });
+      }
       // Update last login timestamp
       await this.usersService.updateLastLogin(auth0User.profile.id);
       this.logger.log(`User logged in: ${dbUser.email}`);
