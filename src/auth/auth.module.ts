@@ -6,6 +6,7 @@ import { Auth0Strategy } from './stratergies/auth0.strategy';
 import { SessionSerializer } from './serialization/serialization.provider';
 import { Auth0ManagementService } from './services/auth0-management.service';
 import { UsersModule } from 'src/users/users.module';
+import { RolesGuard } from './guards/roles.guard';
 
 @Module({
   imports: [
@@ -18,7 +19,8 @@ import { UsersModule } from 'src/users/users.module';
     Auth0Strategy,
     SessionSerializer,
     Auth0ManagementService,
+    RolesGuard,
   ],
-  exports: [AuthService, Auth0ManagementService],
+  exports: [AuthService, Auth0ManagementService, RolesGuard],
 })
 export class AuthModule {}

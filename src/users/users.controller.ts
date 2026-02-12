@@ -19,6 +19,8 @@ import { Auth0ManagementService } from 'src/auth/services/auth0-management.servi
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { RolesGuard } from 'src/auth/guards/roles.guard';
+import { Roles } from 'src/auth/decorators/roles.decorator';
 
 @Controller('users')
 export class UsersController {
@@ -29,7 +31,8 @@ export class UsersController {
   ) {}
 
   @Post()
-  @UseGuards(AuthenticatedGuard)
+  @UseGuards(AuthenticatedGuard, RolesGuard)
+  @Roles('admin')
   async create(@Body() createUserDto: CreateUserDto) {
     this.logger.log(`Creating user with email: ${createUserDto.email}`);
 
@@ -70,7 +73,8 @@ export class UsersController {
   }
 
   @Get()
-  @UseGuards(AuthenticatedGuard)
+  @UseGuards(AuthenticatedGuard, RolesGuard)
+  @Roles('admin')
   async findAll(
     @Query('page') page?: string,
     @Query('limit') limit?: string,
@@ -98,7 +102,8 @@ export class UsersController {
   }
 
   @Patch(':id')
-  @UseGuards(AuthenticatedGuard)
+  @UseGuards(AuthenticatedGuard, RolesGuard)
+  @Roles('admin')
   async update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     // Update in MongoDB
     const updatedUser = await this.usersService.update(id, updateUserDto);
@@ -124,7 +129,8 @@ export class UsersController {
   }
 
   @Delete(':id')
-  @UseGuards(AuthenticatedGuard)
+  @UseGuards(AuthenticatedGuard, RolesGuard)
+  @Roles('admin')
   async remove(@Param('id') id: string) {
     // Get user first to get auth0Id
     const user = await this.usersService.findById(id);
